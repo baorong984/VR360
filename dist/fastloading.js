@@ -1,6 +1,6 @@
 const photo_list = [
   {
-    url: "http://172.16.50.217:10081/image_api/DJI_20250923161259_0005_V.jpg",
+    url: "http://172.16.50.41:10081/image_api/DJI_20250923161259_0005_V.jpg",
     name: "main",
     img_id: 1,
     geoReference: {
@@ -10,7 +10,7 @@ const photo_list = [
     },
   },
   {
-    url: "http://172.16.50.217:10081/image_api/DJI_20250923161046_0003_V.jpg",
+    url: "http://172.16.50.41:10081/image_api/DJI_20250923161046_0003_V.jpg",
     name: "0003",
     img_id: 3,
     geoReference: {
@@ -32,7 +32,7 @@ const pano = new TPano({
         latitude: 32.028096,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/icon1.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/icon1.png",
       jumpTo: true,
       details: {
         title: "10kV1057精汽线032-015号杆养殖小区1分支线#002",
@@ -47,7 +47,7 @@ const pano = new TPano({
         latitude: 32.028434,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/icon1.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/icon1.png",
       jumpTo: true,
       details: {
         title: "10kV1057精汽线032-015号杆养殖小区1分支线#004",
@@ -62,7 +62,7 @@ const pano = new TPano({
         latitude: 32.031822,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/simple.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/simple.png",
       jumpTo: "A2",
     },
     {
@@ -72,7 +72,7 @@ const pano = new TPano({
         latitude: 32.025522,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/source.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/source.png",
       jumpTo: "泉水新村",
     },
     {
@@ -82,7 +82,7 @@ const pano = new TPano({
         latitude: 32.027616,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/simple.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/simple.png",
       jumpTo: "中专",
     },
     {
@@ -92,7 +92,7 @@ const pano = new TPano({
         latitude: 32.029724,
         altitude: 10,
       },
-      imgUrl: "http://172.16.50.217:10081/image_api/source.png",
+      imgUrl: "http://172.16.50.41:10081/image_api/source.png",
       jumpTo: "泉水公寓",
     },
   ],
@@ -109,6 +109,10 @@ const pano = new TPano({
   },
 });
 
+/**
+ * 当用户专注于查看全景图时（鼠标悬停或触摸CANVAS），提供无干扰的交互环境，避免误触导致页面滚动
+ * 当用户需要浏览页面其他内容时，自动恢复页面的正常滚动功能
+ */
 var el = window.document.body;
 window.document.body.onmouseover = function (event) {
   el = event.target;
